@@ -1,0 +1,21 @@
+<div class="flex flex-col items-center">
+    <h1 class="text-center text-3xl my-2 font-bold">{{staticText().title}}</h1>
+    <p class="text-center min-h-12">{{staticText().subtitle}}</p>
+    <div class="mt-4 mb-3 bg-sky-300 border-3 w-50 lg:w-75 xl:w-100 rounded-lg p-3">
+        @for (game of games(); track game.id) {
+        <div class="bg-gray-600 text-neutral-100 my-3 p-2 rounded-md">
+            <div class="flex gap-2">
+                <a routerLink="/edit-game/{{game.id}}"><button
+                        class="cursor-pointer bg-yellow-600 rounded-md p-1 w-15">Edit</button></a>
+                <button (click)="deleteVideoGame(game.id)"
+                    class="cursor-pointer bg-red-600 rounded-md p-1 w-15">Delete</button>
+            </div>
+            <p class="font-semibold">{{game.title}} ({{game.platform}})</p>
+            <p class="text-sm">Price: ${{game.price.toFixed(2)}}</p>
+        </div>
+        }
+        @empty {
+        <p class="text-center">There are no games to display.</p>
+        }
+    </div>
+</div>

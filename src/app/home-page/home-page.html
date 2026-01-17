@@ -1,0 +1,12 @@
+@if (placeholderMessage() != '') {
+<div class="min-h-screen flex flex-col items-center bg-slate-300 text-center">
+    <p class="text-lg md:text-2xl mt-2">{{placeholderMessage()}}</p>
+</div>
+}
+@else {
+<div class="min-h-screen grid grid-cols-1 md:grid-cols-3 bg-slate-300">
+    <app-game-list (deleteVideoGameEvent)="deleteVideoGame($event)" [staticText]="this.willPlayText" [games]="this.willPlayGames()" class="border-b-4 md:border-r-4 md:border-b-0" />
+    <app-game-list (deleteVideoGameEvent)="deleteVideoGame($event)" [staticText]="this.playingText" [games]="this.playingGames()" class="border-b-4 md:border-r-4 md:border-b-0" />
+    <app-game-list (deleteVideoGameEvent)="deleteVideoGame($event)" [staticText]="this.playedText" [games]="this.playedGames()" />
+</div>
+}
